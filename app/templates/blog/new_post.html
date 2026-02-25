@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}New Post{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+    <div class="card p-4">
+      <h3 class="fw-bold mb-4"><i class="bi bi-plus-circle"></i> New Post</h3>
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Title *</label>
+          <input type="text" name="title" class="form-control form-control-lg" placeholder="Your post title..." required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Content (Markdown) *</label>
+          <textarea name="body_md" id="editor" class="form-control" rows="14"></textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Tags <small class="text-muted">(comma-separated)</small></label>
+          <input type="text" name="tags" class="form-control" placeholder="e.g. python, flask, web">
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Status</label>
+          <select name="status" class="form-select">
+            <option value="draft">Draft (only you can see)</option>
+            <option value="published">Published (visible to all)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary px-4">Publish Post</button>
+        <a href="{{ url_for('blog.my_posts') }}" class="btn btn-outline-secondary ms-2">Cancel</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  const easyMDE = new EasyMDE({
+    element: document.getElementById('editor'),
+    spellChecker: false,
+    placeholder: "Write your post in Markdown...",
+    toolbar: ['bold','italic','heading','|','quote','code','|',
+              'unordered-list','ordered-list','|','link','image','|',
+              'preview','side-by-side','fullscreen']
+  });
+
+  document.querySelector('form').addEventListener('submit', function() {
+    easyMDE.codemirror.save();
+  });
+</script>
+{% endblock %}

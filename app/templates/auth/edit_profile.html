@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Edit Profile{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card p-4">
+      <h3 class="fw-bold mb-4"><i class="bi bi-pencil-square"></i> Edit Profile</h3>
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input type="text" name="username" class="form-control" value="{{ current_user.username }}">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Bio</label>
+          <textarea name="bio" class="form-control" rows="3" placeholder="Tell us about yourself...">{{ current_user.bio }}</textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">New Password <small class="text-muted">(leave blank to keep current)</small></label>
+          <input type="password" name="new_password" class="form-control">
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Save Changes</button>
+        <a href="{{ url_for('auth.profile') }}" class="btn btn-outline-secondary w-100 mt-2">Cancel</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

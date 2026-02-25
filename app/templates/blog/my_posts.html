@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}My Posts{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3 class="fw-bold"><i class="bi bi-collection"></i> My Posts</h3>
+  <a href="{{ url_for('blog.new_post') }}" class="btn btn-primary"><i class="bi bi-plus-circle"></i> New Post</a>
+</div>
+
+{% if posts %}
+<div class="table-responsive">
+  <table class="table table-hover bg-white rounded shadow-sm">
+    <thead class="table-light">
+      <tr><th>Title</th><th>Tags</th><th>Status</th><th>Likes</th><th>Comments</th><th>Date</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for post in posts %}
+      <tr>
+        <td><a href="{{ url_for('blog.view_post', slug=post.slug) }}" class="text-decoration-none">{{ post.title }}</a></td>
+        <td>{% for tag in post.tags %}<span class="tag-badge me-1">{{ tag.name }}</span>{% endfor %}</td>
+        <td><span class="badge {{ 'bg-success' if post.status == 'published' else 'bg-secondary' }}">{{ post.status|capitalize }}</span></td>
+        <td><i class="bi bi-heart-fill text-danger"></i> {{ post.like_count() }}</td>
+        <td><i class="bi bi-chat"></i> {{ post.comments|length }}</td>
+        <td>{{ post.created_at.strftime('%d %b %Y') }}</td>
+        <td>
+          <a href="{{ url_for('blog.edit_post', post_id=post.id) }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="{{ url_for('blog.delete_post', post_id=post.id) }}" class="d-inline" onsubmit="return confirm('Delete this post?')">
+            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card p-5 text-center text-muted">
+  No posts yet. <a href="{{ url_for('blog.new_post') }}">Write your first post!</a>
+</div>
+{% endif %}
+{% endblock %}

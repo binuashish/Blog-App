@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Edit Post{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+    <div class="card p-4">
+      <h3 class="fw-bold mb-4"><i class="bi bi-pencil-square"></i> Edit Post</h3>
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Title *</label>
+          <input type="text" name="title" class="form-control form-control-lg" value="{{ post.title }}" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Content (Markdown) *</label>
+          <textarea name="body_md" id="editor" class="form-control" rows="14" required>{{ post.body_md }}</textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Tags</label>
+          <input type="text" name="tags" class="form-control" value="{{ post.tags | map(attribute='name') | join(', ') }}">
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Status</label>
+          <select name="status" class="form-select">
+            <option value="draft" {{ 'selected' if post.status == 'draft' }}>Draft</option>
+            <option value="published" {{ 'selected' if post.status == 'published' }}>Published</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary px-4">Save Changes</button>
+        <a href="{{ url_for('blog.view_post', slug=post.slug) }}" class="btn btn-outline-secondary ms-2">Cancel</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  const easyMDE = new EasyMDE({
+    element: document.getElementById('editor'),
+    spellChecker: false,
+    toolbar: ['bold','italic','heading','|','quote','code','|','unordered-list','ordered-list','|','link','image','|','preview','side-by-side','fullscreen']
+  });
+</script>
+{% endblock %}
